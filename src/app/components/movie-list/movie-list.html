@@ -1,13 +1,122 @@
-<div class="container">
-    @for (movie of movieService.MovieList(); track movie.id) {
-        <div class="movie-card" (click)="navigateTo(movie)">
-            <div class="movie-poster">
-                <img [src]="'https://image.tmdb.org/t/p/original/' + movie.poster_path" alt="{{movie.title}}">
-            </div>
-            <div class="movie-details">
-                <h2>{{movie.title}}</h2>
-                <p>{{movie.overview}}</p>
-            </div>          
+@if (featured(); as m) {
+  <div class="hero">
+    <div class="board" [style.--bc]="theme().bc" [style.--bt]="theme().bt">
+      <!-- la claquette -->
+      <div class="stick low"></div>
+      <div class="stick up"></div>
+      <div class="hinge"></div>
+
+      <div class="body">
+        <!-- l'ardoise, écrite à la craie -->
+        <div class="slate" aria-hidden="true">
+          <div><small>Roll</small><span>{{ roll() }}</span></div>
+          <div><small>Scene</small><span>{{ m.id }}</span></div>
+          <div><small>Take</small><span>{{ take() }}</span></div>
         </div>
-    }
+
+        <section class="stage">
+          <div class="copy">
+            <span class="mono">Now showing · N° {{ m.id }}</span>
+            <h1>{{ m.title }}</h1>
+            <p>{{ m.overview }}</p>
+            <div class="btns">
+              <button class="btn" (click)="navigateTo(m)">Voir le film</button>
+              <button class="btn"
+                      [class.on]="movieService.isInWishList(m.id)"
+                      [class.line]="!movieService.isInWishList(m.id)"
+                      (click)="toggleWish($event, m)">
+                {{ movieService.isInWishList(m.id) ? 'Dans ma collection ✓' : 'Add to Wishlist' }}
+              </button>
+            </div>
+          </div>
+
+          <button class="tk" (click)="navigateTo(m)" [attr.aria-label]="'Voir ' + m.title">
+            <img class="hero-poster" [src]="'https://image.tmdb.org/t/p/w500' + m.poster_path" [alt]="m.title">
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+}
+
+<section class="tuner">
+  <span class="mono">Mood tuner</span>
+  <h2>What’s the mood tonight?</h2>
+
+  <div class="note" aria-hidden="true">
+    <span>essaie, la claquette change de couleur</span>
+    <svg viewBox="0 0 70 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6C28 2 52 14 52 42"/><path d="M42 33l10 11 9-13"/>
+    </svg>
+  </div>
+
+  <div class="scroll">
+    <div class="track" role="group" aria-label="Ambiances">
+      <span class="needle" [style.left.%]="needleLeft()"></span>
+      @for (mo of moods; track mo.key) {
+        <button class="mono"
+                [attr.aria-pressed]="mood() === mo.key"
+                (click)="setMood(mo.key)">{{ mo.label }}</button>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="sec">
+  <h2>Can’t decide?<br>We’ve got you.</h2>
+
+  <div class="tools">
+    <span class="mono count">{{ filteredMovies().length }} films</span>
+
+    <div class="chips" role="group" aria-label="Trier les films">
+      @for (s of sorts; track s.key) {
+        <button class="chip mono"
+                [attr.aria-pressed]="sortKey() === s.key"
+                (click)="setSort(s.key)">{{ s.label }}</button>
+      }
+    </div>
+
+    <button class="surprise" (click)="surprise()" [disabled]="filteredMovies().length === 0">
+      Surprends-moi
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
 </div>
+
+<div class="grid">
+  @for (movie of visibleMovies(); track movie.id) {
+    <div class="it">
+      <button class="save"
+              [attr.aria-pressed]="movieService.isInWishList(movie.id)"
+              [attr.aria-label]="'Enregistrer ' + movie.title"
+              (click)="toggleWish($event, movie)">
+        <fa-icon [icon]="faHeart"></fa-icon>
+      </button>
+      <button class="open" (click)="navigateTo(movie)" [attr.aria-label]="'Voir ' + movie.title">
+        <div class="fr">
+          <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+          <div class="cap">
+            <b>{{ movie.title }}</b>
+            <span class="mono">★ {{ movie.vote_average.toFixed(1) }}</span>
+          </div>
+        </div>
+      </button>
+    </div>
+  } @empty {
+    <p>Rien trouvé. Change d’ambiance.</p>
+  }
+</div>
+
+@if (pages() > 1) {
+  <nav class="pager" aria-label="Pagination">
+    <button class="mono" [disabled]="page() === 1" (click)="goToPage(page() - 1)">← Précédent</button>
+
+    @for (n of pageNumbers(); track n) {
+      <button class="num mono"
+              [attr.aria-current]="n === page() ? 'page' : null"
+              (click)="goToPage(n)">{{ n }}</button>
+    }
+
+    <button class="mono" [disabled]="page() === pages()" (click)="goToPage(page() + 1)">Suivant →</button>
+  </nav>
+}

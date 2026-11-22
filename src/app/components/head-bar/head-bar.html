@@ -1,6 +1,41 @@
-<div class="container">
-    <h1>Movie-DB</h1>
-    <button (click)="navigateToWishList()">
-        Wish List <fa-icon [icon]="faHeart" />
+<header class="container">
+  <button class="logo" (click)="goHome()" aria-label="poppi, accueil">
+    <span class="l">p</span>
+    <svg class="o" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#D63B26"/>
+      <circle cx="12" cy="12" r="3.2" fill="#F8F1E2"/>
+      <circle cx="12" cy="5.2" r="2.1" fill="#F8F1E2"/>
+      <circle cx="12" cy="18.8" r="2.1" fill="#F8F1E2"/>
+      <circle cx="5.2" cy="12" r="2.1" fill="#F8F1E2"/>
+      <circle cx="18.8" cy="12" r="2.1" fill="#F8F1E2"/>
+    </svg>
+    <span class="l">ppi</span>
+  </button>
+
+  <!-- la recherche vit maintenant dans l'en-tête -->
+  <app-search-bar></app-search-bar>
+
+  <div class="right">
+    <button class="snd" (click)="sound.toggle()"
+            [attr.aria-pressed]="sound.enabled()"
+            [attr.aria-label]="sound.enabled() ? 'Désactiver les effets sonores' : 'Activer les effets sonores'">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9z"/>
+        @if (sound.enabled()) {
+          <path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>
+        } @else {
+          <path d="M17 9l5 6M22 9l-5 6"/>
+        }
+      </svg>
     </button>
-</div>
+
+    <!-- la wish list est un billet de cinéma -->
+    <button class="stub" (click)="navigateToWishList()" aria-label="Ma wish list">
+      <fa-icon [icon]="faHeart"></fa-icon>
+      <span class="mono t">Wish list</span>
+      <span class="perf"></span>
+      <b>{{ movieService.wishList().length }}</b>
+    </button>
+  </div>
+</header>

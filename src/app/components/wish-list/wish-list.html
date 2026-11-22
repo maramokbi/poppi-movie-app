@@ -1,1 +1,38 @@
-<p>wish-list works!</p>
+<div class="sec">
+  <h2>Ma<br>collection</h2>
+  <span class="mono">
+    {{ movieService.wishList().length }}
+    film{{ movieService.wishList().length > 1 ? 's' : '' }} · prêts pour ta soirée
+  </span>
+</div>
+
+@if (movieService.wishList().length > 0) {
+  <div class="grid">
+    @for (movie of movieService.wishList(); track movie.id) {
+      <div class="it">
+        <button class="save" aria-pressed="true"
+                [attr.aria-label]="'Retirer ' + movie.title"
+                (click)="movieService.removeFromWishList(movie.id)">
+          <fa-icon [icon]="faHeart"></fa-icon>
+        </button>
+        <button class="open" (click)="openMovie(movie.id)" [attr.aria-label]="'Voir ' + movie.title">
+          <div class="fr">
+            <div class="poster">
+              <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+            </div>
+          </div>
+          <div class="cap">
+            <b>{{ movie.title }}</b>
+            <span class="mono">★ {{ movie.vote_average.toFixed(1) }}</span>
+          </div>
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="empty">
+    <h2>Qui vient ce soir ?</h2>
+    <p>Ta collection est vide. Garde ici les films de ta prochaine soirée.</p>
+    <button class="btn" (click)="goHome()">Trouver un film</button>
+  </div>
+}

@@ -1,31 +1,35 @@
-<div class="container">
-    <div class="poster-container">
-        <img [src]="'https://image.tmdb.org/t/p/original/' + selectedMovie()?.poster_path" alt="">
+@if (selectedMovie(); as m) {
+  <div class="page">
+    <button class="back mono" (click)="backToMovieList()">← Back to movie list</button>
+
+    <div class="ticket" [style.--bc]="theme().bc" [style.--bt]="theme().bt">
+      <section class="stage">
+        <div class="copy">
+          <span class="mono">Admit one · N° {{ m.id }}</span>
+          <h1>{{ m.title }}</h1>
+          <p>{{ m.overview }}</p>
+          <div class="btns">
+            <button class="btn" [class.on]="movieService.isInWishList(m.id)" (click)="toggleWish(m)">
+              {{ movieService.isInWishList(m.id) ? 'Dans ma collection ✓' : 'Add to Wishlist' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- le talon du billet : l'affiche, tenue par un scotch -->
+        <div class="tk">
+          <div class="frame">
+            <img class="poster" [src]="'https://image.tmdb.org/t/p/w500' + m.poster_path" [alt]="m.title">
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="details-container">
-        
-    <div class="detail-item">
-    <h3>Original title</h3><p>{{selectedMovie()?.original_title}}</p>
-    </div>
-    <div class="detail-item">
-    <h3>Original language</h3><p>{{selectedMovie()?.original_language}}</p>
-    </div>
-    <div class="detail-item">
-    <h3>Release date</h3><p>{{selectedMovie()?.release_date}}</p>
-    </div>
-    <div class="detail-item">
-    <h3>Vote average</h3><p>{{selectedMovie()?.vote_average}}</p>
-    </div>
-    <div class="detail-item">
-    <h3>Vote count</h3><p>{{selectedMovie()?.vote_count}}</p>
-    </div>
-    <div class="overview-container">
-    <p class="detail">{{selectedMovie()?.overview}}</p>
-    </div>
-    <div class="button-container">
-        <button (click)="backToMovieList()">Back to movie list</button>
-        <button (click)="addToWish(selectedMovie())">Add to Wishlist</button>
-        </div>
-    </div>
-</div>
+    <dl class="pass mono">
+      <div><dt>Langue</dt><dd>{{ m.original_language.toUpperCase() }}</dd></div>
+      <div><dt>Sortie</dt><dd>{{ m.release_date.slice(0, 4) }}</dd></div>
+      <div><dt>Note</dt><dd>{{ m.vote_average.toFixed(1) }}</dd></div>
+      <div><dt>Votes</dt><dd>{{ m.vote_count.toLocaleString('fr-FR') }}</dd></div>
+      <div class="bc" role="img" aria-label="Code-barres décoratif"></div>
+    </dl>
+  </div>
+}
