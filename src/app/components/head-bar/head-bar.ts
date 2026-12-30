@@ -10,9 +10,10 @@ import { faHeart } from '@fortawesome/free-solid-svg-icons/faHeart';
   templateUrl: './head-bar.html',
 })
 export class HeadBar {
-  faHeart =faHeart;
-  router=inject(Router);
+  faHeart = faHeart;
+  router = inject(Router);
+
   navigateToWishList() {
-    this.router.navigate(['/wish-list']);
+    this.router.navigate(['/wishlist']);
   }
 }

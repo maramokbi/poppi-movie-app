@@ -1,0 +1,30 @@
+.container {
+  display: grid;
+  gap: 14px;
+  width: min(800px, calc(100% - 32px));
+  margin: 24px auto;
+}
+
+h2,
+h3 {
+  font-family: Georgia, serif;
+}
+
+.movie-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+
+.movie-card img {
+  width: 80px;
+  border-radius: 6px;
+}
+
+.movie-card h3 {
+  color: var(--ink);
+}

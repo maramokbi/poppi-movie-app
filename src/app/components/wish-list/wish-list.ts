@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MovieService } from '../../services/movie-service';
 
 @Component({
   imports: [],
@@ -7,5 +8,9 @@ import { Component } from '@angular/core';
   templateUrl: './wish-list.html',
 })
 export class WishList {
-  
+  movieService = inject(MovieService);
+
+  removeMovie(id: number) {
+    this.movieService.removeFromWishList(id);
+  }
 }

@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --paper: #EFE4CE;
+  --paper-2: #F8F1E2;
+  --ink: #1E1A1D;
+  --tomato: #D63B26;
+  --pine: #2E5E4A;
+  --muted: #7D7268;
+  --line: rgba(30, 26, 29, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper-2);
+  cursor: pointer;
+}
+
+button:disabled {
+  background: var(--muted);
+  cursor: default;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

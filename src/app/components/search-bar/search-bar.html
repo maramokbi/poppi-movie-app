@@ -1,7 +1,7 @@
 <div class="container">
   <div class="search-container">
-    <label for="">Title</label>
-    <input type="text" #movieTitle placeholder="e.g summer movie" (input)="getMovieByTitle(movieTitle.value)" />
+    <label for="movie-title">Title</label>
+    <input id="movie-title" #movieTitle type="text" placeholder="Search a movie" (input)="searchMovies(movieTitle.value)">
     <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
   </div>
 </div>

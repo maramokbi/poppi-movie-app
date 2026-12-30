@@ -1,13 +1,26 @@
 <div class="container">
-    @for (movie of movieService.MovieList(); track movie.id) {
-        <div class="movie-card" (click)="navigateTo(movie)">
-            <div class="movie-poster">
-                <img [src]="'https://image.tmdb.org/t/p/original/' + movie.poster_path" alt="{{movie.title}}">
-            </div>
-            <div class="movie-details">
-                <h2>{{movie.title}}</h2>
-                <p>{{movie.overview}}</p>
-            </div>          
-        </div>
-    }
+  @for (movie of visibleMovies; track movie.id) {
+    <div class="movie-card" (click)="navigateTo(movie)">
+      <div class="movie-poster">
+        <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+      </div>
+      <div class="movie-details">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.overview }}</p>
+        <button (click)="addToWishList(movie, $event)" [disabled]="movieService.isInWishList(movie.id)">
+          {{ movieService.isInWishList(movie.id) ? 'Added' : 'Add to wish list' }}
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <p>No movies found.</p>
+  }
 </div>
+
+@if (filteredMovies.length > 0) {
+  <div class="pagination">
+    <button (click)="changePage(movieService.currentPage() - 1)" [disabled]="movieService.currentPage() === 1">Previous</button>
+    <span>Page {{ movieService.currentPage() }} of {{ pageCount }}</span>
+    <button (click)="changePage(movieService.currentPage() + 1)" [disabled]="movieService.currentPage() === pageCount">Next</button>
+  </div>
+}

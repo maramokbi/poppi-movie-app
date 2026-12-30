@@ -1,1 +1,15 @@
-<p>wish-list works!</p>
+<div class="container">
+  <h2>My wish list</h2>
+
+  @for (movie of movieService.wishList(); track movie.id) {
+    <div class="movie-card">
+      <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title">
+      <div>
+        <h3>{{ movie.title }}</h3>
+        <button (click)="removeMovie(movie.id)">Remove</button>
+      </div>
+    </div>
+  } @empty {
+    <p>Your wish list is empty. Add a movie to see it here.</p>
+  }
+</div>
