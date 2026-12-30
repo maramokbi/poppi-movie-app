@@ -26,33 +26,9 @@ jobs:
       - name: Checkout classic version
         uses: actions/checkout@v4
         with:
-          ref: 12e67b4663fdc826d193171119191c9057cdc2b9
+          ref: classic
           path: classic-source
           fetch-depth: 0
-
-      - name: Fix classic deployment compilation error
-        working-directory: classic-source
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          path = Path("src/app/components/movie-detail/movie-detail.ts")
-          source = path.read_text(encoding="utf-8")
-          method = """  addToWish(movie: Movie | null) {
-            if (movie) this.addToWishList(movie);
-          }"""
-          if method not in source:
-              trimmed = source.rstrip()
-              if not trimmed.endswith("}}"):
-                  raise SystemExit("Unexpected end of classic MovieDetail class")
-              source = trimmed[:-1] + chr(10) + method + chr(10) + "}"
-          path.write_text(source.rstrip() + chr(10), encoding="utf-8")
-          PY
-
-      - name: Replace classic styles with simple POPPI CSS
-        run: |
-          find classic-source/src/app -type f -name '*.css' -exec truncate -s 0 {} +
-          cp deployment/classic.css classic-source/src/styles.css
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
