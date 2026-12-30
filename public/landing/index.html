@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EFE4CE">
+  <title>POPPI — Choose your movie experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #EFE4CE;
+      --paper-2: #F8F1E2;
+      --ink: #1E1A1D;
+      --tomato: #D63B26;
+      --butter: #F1B52E;
+      --pine: #2E5E4A;
+      --muted: #7D7268;
+      --line: rgba(30, 26, 29, .18);
+      --display: 'Gloock', Georgia, serif;
+      --body: 'Instrument Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 56px 24px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(880px, 100%); margin: 0 auto; }
+    header { margin: 0 0 38px; text-align: center; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .brand-name { font: 400 32px/1 var(--display); letter-spacing: -.02em; }
+    .pop { width: 23px; height: 23px; }
+    h1 { margin: 0 0 12px; font: 400 clamp(38px, 7vw, 58px)/1.05 var(--display); letter-spacing: -.025em; }
+    .intro { margin: 0; color: var(--muted); font-size: 16px; }
+    .versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      display: flex;
+      min-height: 248px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper-2);
+      box-shadow: 0 14px 28px -24px rgba(30, 26, 29, .55);
+    }
+    .label { margin: 0 0 16px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0 0 10px; font: 400 30px/1.1 var(--display); }
+    .description { flex: 1; margin: 0 0 24px; color: var(--muted); }
+    .link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper-2);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+    .link:hover { background: var(--pine); transform: translateY(-1px); }
+    .link:focus-visible { outline: 2.5px solid var(--tomato); outline-offset: 3px; }
+    @media (max-width: 620px) {
+      body { padding: 40px 18px; }
+      header { margin-bottom: 28px; }
+      .versions { grid-template-columns: 1fr; gap: 14px; }
+      .card { min-height: 220px; padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand" aria-label="POPPI">
+        <span class="brand-name">p</span>
+        <svg class="pop" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#D63B26"/><circle cx="12" cy="12" r="3.2" fill="#F8F1E2"/>
+          <circle cx="12" cy="5.2" r="2.1" fill="#F8F1E2"/><circle cx="12" cy="18.8" r="2.1" fill="#F8F1E2"/>
+          <circle cx="5.2" cy="12" r="2.1" fill="#F8F1E2"/><circle cx="18.8" cy="12" r="2.1" fill="#F8F1E2"/>
+        </svg>
+        <span class="brand-name">ppi</span>
+      </div>
+      <h1>Choose your POPPI</h1>
+      <p class="intro">Two ways to enjoy the movies. Pick your version.</p>
+    </header>
+    <section class="versions" aria-label="Choose an application version">
+      <article class="card">
+        <p class="label">Original class project</p>
+        <h2>Classic Version</h2>
+        <p class="description">The original POPPI experience, built in class.</p>
+        <a class="link" href="/poppi-movie-app/classic/">Open Classic</a>
+      </article>
+      <article class="card">
+        <p class="label">Latest release</p>
+        <h2>Enhanced Version</h2>
+        <p class="description">The finished POPPI experience with all current features and styling.</p>
+        <a class="link" href="/poppi-movie-app/enhanced/">Open Enhanced</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

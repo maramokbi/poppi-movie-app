@@ -1,4 +1,3 @@
-
 name: Deploy POPPI to GitHub Pages
 
 on:
@@ -21,8 +20,37 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout enhanced version
         uses: actions/checkout@v4
+
+      - name: Checkout classic version
+        uses: actions/checkout@v4
+        with:
+          ref: 12e67b4
+          path: classic-source
+          fetch-depth: 0
+
+      - name: Fix classic deployment compilation error
+        working-directory: classic-source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path("src/app/components/movie-detail/movie-detail.ts")
+          source = path.read_text(encoding="utf-8")
+          original = """  addToWishList(movie: Movie) {
+            this.movieService.addToWishList(movie);
+          }"""
+          replacement = """  addToWishList(movie: Movie) {
+            this.movieService.addToWishList(movie);
+          }
+          addToWish(movie: Movie | null) {
+            if (movie) this.addToWishList(movie);
+          }"""
+          if original not in source:
+              raise SystemExit("Expected classic MovieDetail method was not found")
+          path.write_text(source.replace(original, replacement, 1), encoding="utf-8")
+          PY
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -30,16 +58,31 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Install enhanced dependencies
         run: npm ci
 
-      - name: Build Angular application
-        run: npm run build -- --configuration production --base-href /poppi-movie-app/
+      - name: Install classic dependencies
+        working-directory: classic-source
+        run: npm ci
+
+      - name: Build enhanced application
+        run: npm run build -- --configuration production --base-href /poppi-movie-app/enhanced/ --output-path dist/build/enhanced
+
+      - name: Build classic application
+        working-directory: classic-source
+        run: npm run build -- --configuration production --base-href /poppi-movie-app/classic/ --output-path ../dist/build/classic
+
+      - name: Assemble Pages site
+        run: |
+          mkdir -p dist/site/enhanced dist/site/classic
+          cp -R dist/build/enhanced/browser/. dist/site/enhanced/
+          cp -R dist/build/classic/browser/. dist/site/classic/
+          cp public/landing/index.html dist/site/index.html
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/movie_app/browser
+          path: dist/site
 
   deploy:
     environment:
