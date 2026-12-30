@@ -1,4 +1,5 @@
 name: Deploy POPPI to GitHub Pages
+run-name: Deploy POPPI (${{ github.ref_name }})
 
 on:
   push:
@@ -48,7 +49,7 @@ jobs:
       - name: Build enhanced application
         run: npm run build -- --configuration production --base-href /poppi-movie-app/enhanced/ --output-path dist/build/enhanced
 
-      - name: Build classic application
+      - name: Build classic homework version
         working-directory: classic-source
         run: npm run build -- --configuration production --base-href /poppi-movie-app/classic/ --output-path ../dist/build/classic
 
