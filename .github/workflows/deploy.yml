@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - classic
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,8 @@ jobs:
     steps:
       - name: Checkout enhanced version
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Checkout classic version
         uses: actions/checkout@v4
