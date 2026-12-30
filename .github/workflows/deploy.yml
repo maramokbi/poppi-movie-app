@@ -49,6 +49,9 @@ jobs:
           path.write_text(source.rstrip() + chr(10), encoding="utf-8")
           PY
 
+      - name: Add simple POPPI styles to classic version
+        run: cat deployment/classic.css >> classic-source/src/styles.css
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
