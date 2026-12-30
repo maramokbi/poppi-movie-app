@@ -28,3 +28,19 @@ h3 {
 .movie-card h3 {
   color: var(--ink);
 }
+
+.movie-card:nth-child(4n + 1) {
+  border-left: 5px solid var(--tomato);
+}
+
+.movie-card:nth-child(4n + 2) {
+  border-left: 5px solid var(--butter);
+}
+
+.movie-card:nth-child(4n + 3) {
+  border-left: 5px solid var(--pine);
+}
+
+.movie-card:nth-child(4n + 4) {
+  border-left: 5px solid var(--sky);
+}

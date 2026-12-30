@@ -17,6 +17,33 @@
   background: var(--paper-2);
 }
 
+.movie-card:nth-child(4n + 1) {
+  border-top: 5px solid var(--tomato);
+}
+
+.movie-card:nth-child(4n + 2) {
+  border-top: 5px solid var(--butter);
+}
+
+.movie-card:nth-child(4n + 3) {
+  border-top: 5px solid var(--pine);
+}
+
+.movie-card:nth-child(4n + 4) {
+  border-top: 5px solid var(--sky);
+}
+
+.movie-card:nth-child(4n + 1) h2 {
+  color: var(--tomato);
+}
+
+.movie-card:nth-child(4n + 3) h2 {
+  color: var(--pine);
+}
+
+.movie-card:nth-child(4n + 4) h2 {
+  color: var(--sky);
+}
 .movie-poster {
   height: 260px;
   flex: none;
@@ -69,6 +96,27 @@ p {
   padding: 16px 0 28px;
 }
 
+.pagination button:first-child {
+  background: var(--pine);
+}
+
+.pagination button:last-child {
+  background: var(--sky);
+}
+
+.pagination button:hover {
+  background: var(--tomato);
+}
+
+.pagination button:disabled {
+  background: var(--muted);
+}
+
+.pagination span {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--butter);
+}
 @media (max-width: 800px) {
   .container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
