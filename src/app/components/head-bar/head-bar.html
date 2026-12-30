@@ -1,6 +1,18 @@
-<div class="container">
-    <h1>Movie-DB</h1>
-    <button (click)="navigateToWishList()">
-        Wish List <fa-icon [icon]="faHeart" />
-    </button>
-</div>
+<header class="container">
+  <button class="logo" type="button" (click)="goHome()" aria-label="POPPI home">
+    <span class="logo-letter">p</span>
+    <svg class="pop-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#D63B26" />
+      <circle cx="12" cy="12" r="3.2" fill="#F8F1E2" />
+      <circle cx="12" cy="5.2" r="2.1" fill="#F8F1E2" />
+      <circle cx="12" cy="18.8" r="2.1" fill="#F8F1E2" />
+      <circle cx="5.2" cy="12" r="2.1" fill="#F8F1E2" />
+      <circle cx="18.8" cy="12" r="2.1" fill="#F8F1E2" />
+    </svg>
+    <span class="logo-letter">ppi</span>
+  </button>
+
+  <button class="wish-button" type="button" (click)="navigateToWishList()">
+    Wish List <fa-icon [icon]="faHeart" />
+  </button>
+</header>

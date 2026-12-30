@@ -8,14 +8,31 @@
   border-bottom: 1px solid var(--line);
 }
 
-h1 {
-  margin: 0;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  font-family: Georgia, serif;
-  font-size: 30px;
 }
 
-button {
+.logo-letter {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.pop-logo {
+  width: 28px;
+  height: 28px;
+}
+
+.wish-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background: var(--tomato);
 }
 
@@ -23,8 +40,16 @@ button:hover {
   background: var(--pine);
 }
 
+.logo:hover {
+  background: transparent;
+}
+
 @media (max-width: 500px) {
   .container {
     padding: 14px;
+  }
+
+  .logo-letter {
+    font-size: 34px;
   }
 }

@@ -13,6 +13,10 @@ export class HeadBar {
   faHeart = faHeart;
   router = inject(Router);
 
+  goHome() {
+    this.router.navigate(['/']);
+  }
+
   navigateToWishList() {
     this.router.navigate(['/wishlist']);
   }
