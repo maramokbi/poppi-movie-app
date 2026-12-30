@@ -1,5 +1,5 @@
 name: Deploy POPPI to GitHub Pages
-run-name: Deploy POPPI (${{ github.ref_name }})
+run-name: Deploy POPPI (${{ github.ref_name }} / ${{ github.sha }})
 
 on:
   push:
