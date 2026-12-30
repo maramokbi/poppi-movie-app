@@ -12,25 +12,26 @@
   flex-direction: column;
   height: 460px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 5px solid var(--tomato);
+  border-radius: 14px;
   background: var(--paper-2);
+  box-shadow: 0 4px 12px var(--line);
 }
 
 .movie-card:nth-child(4n + 1) {
-  border-top: 5px solid var(--tomato);
+  border-color: var(--tomato);
 }
 
 .movie-card:nth-child(4n + 2) {
-  border-top: 5px solid var(--butter);
+  border-color: var(--butter);
 }
 
 .movie-card:nth-child(4n + 3) {
-  border-top: 5px solid var(--pine);
+  border-color: var(--pine);
 }
 
 .movie-card:nth-child(4n + 4) {
-  border-top: 5px solid var(--sky);
+  border-color: var(--sky);
 }
 
 .movie-card:nth-child(4n + 1) h2 {
