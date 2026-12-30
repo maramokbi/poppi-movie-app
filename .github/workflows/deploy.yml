@@ -38,15 +38,13 @@ jobs:
 
           path = Path("src/app/components/movie-detail/movie-detail.ts")
           source = path.read_text(encoding="utf-8")
-          original = """  addToWishList(movie: Movie) {
-            this.movieService.addToWishList(movie);
-          }"""
-          replacement = """  addToWishList(movie: Movie) {
-            this.movieService.addToWishList(movie);
-          }
-          addToWish(movie: Movie | null) {
-            if (movie) this.addToWishList(movie);
-          }"""
+          original = "    this.movieService.addToWishList(movie);\n}}"
+          replacement = """    this.movieService.addToWishList(movie);
+  }
+  addToWish(movie: Movie | null) {
+    if (movie) this.addToWishList(movie);
+  }
+}"""
           if original not in source:
               raise SystemExit("Expected classic MovieDetail method was not found")
           path.write_text(source.replace(original, replacement, 1), encoding="utf-8")
